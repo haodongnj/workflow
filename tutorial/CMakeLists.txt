@@ -15,15 +15,8 @@ else()
 	find_package(OpenSSL REQUIRED)
 endif()
 
-find_package(workflow REQUIRED CONFIG HINTS ..)
-include_directories(${OPENSSL_INCLUDE_DIR} ${WORKFLOW_INCLUDE_DIR})
-link_directories(${WORKFLOW_LIB_DIR})
-
-find_library(WORKFLOW_LIB NAMES libworkflow.a workflow HINTS ${WORKFLOW_LIB_DIR})
-
-if (KAFKA STREQUAL "y")
-	find_library(WFKAFKA_LIB NAMES libwfkafka.a wfkafka HINTS ${WORKFLOW_LIB_DIR})
-endif ()
+add_subdirectory(.. ${CMAKE_CURRENT_BINARY_DIR}/workflow)
+include_directories(${OPENSSL_INCLUDE_DIR} ${INC_DIR})
 
 if (WIN32)
 		set(CMAKE_C_FLAGS   "${CMAKE_C_FLAGS}   /MP /wd4200")
@@ -131,30 +124,30 @@ if (KAFKA STREQUAL "y")
 endif ()
 
 set(DIR10 tutorial-10-user_defined_protocol)
-add_executable(server ${DIR10}/server.cc ${DIR10}/message.cc)
-add_executable(client ${DIR10}/client.cc ${DIR10}/message.cc)
-add_executable(server-uds ${DIR10}/server-uds.cc ${DIR10}/message.cc)
-add_executable(client-uds ${DIR10}/client-uds.cc ${DIR10}/message.cc)
-target_link_libraries(server ${LIB})
-target_link_libraries(client ${LIB})
-target_link_libraries(server-uds ${LIB})
-target_link_libraries(client-uds ${LIB})
+add_executable(ex10-server ${DIR10}/server.cc ${DIR10}/message.cc)
+add_executable(ex10-client ${DIR10}/client.cc ${DIR10}/message.cc)
+add_executable(ex10-server-uds ${DIR10}/server-uds.cc ${DIR10}/message.cc)
+add_executable(ex10-client-uds ${DIR10}/client-uds.cc ${DIR10}/message.cc)
+target_link_libraries(ex10-server ${LIB})
+target_link_libraries(ex10-client ${LIB})
+target_link_libraries(ex10-server-uds ${LIB})
+target_link_libraries(ex10-client-uds ${LIB})
 
-set_target_properties(server PROPERTIES
+set_target_properties(ex10-server PROPERTIES
 	RUNTIME_OUTPUT_DIRECTORY ${PROJECT_SOURCE_DIR}/${DIR10})
-set_target_properties(client PROPERTIES
+set_target_properties(ex10-client PROPERTIES
 	RUNTIME_OUTPUT_DIRECTORY ${PROJECT_SOURCE_DIR}/${DIR10})
-set_target_properties(server-uds PROPERTIES
+set_target_properties(ex10-server-uds PROPERTIES
 	RUNTIME_OUTPUT_DIRECTORY ${PROJECT_SOURCE_DIR}/${DIR10})
-set_target_properties(client-uds PROPERTIES
+set_target_properties(ex10-client-uds PROPERTIES
 	RUNTIME_OUTPUT_DIRECTORY ${PROJECT_SOURCE_DIR}/${DIR10})
 
 set(DIR16 tutorial-16-graceful_restart)
-add_executable(bootstrap ${DIR16}/bootstrap.c)
-add_executable(bootstrap_server ${DIR16}/server.cc)
-target_link_libraries(bootstrap_server ${LIB})
+add_executable(ex16-bootstrap ${DIR16}/bootstrap.c)
+add_executable(ex16-bootstrap_server ${DIR16}/server.cc)
+target_link_libraries(ex16-bootstrap_server ${LIB})
 
-set_target_properties(bootstrap PROPERTIES
+set_target_properties(ex16-bootstrap PROPERTIES
 	RUNTIME_OUTPUT_DIRECTORY ${PROJECT_SOURCE_DIR}/${DIR16})
-set_target_properties(bootstrap_server PROPERTIES OUTPUT_NAME "server"
+set_target_properties(ex16-bootstrap_server PROPERTIES OUTPUT_NAME "server"
 	RUNTIME_OUTPUT_DIRECTORY ${PROJECT_SOURCE_DIR}/${DIR16})
