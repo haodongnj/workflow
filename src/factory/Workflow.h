@@ -258,10 +258,20 @@ public:
 	size_t size() const { return this->subtasks_nr; }
 
 public:
+
+
+public:
 	void set_callback(parallel_callback_t callback)
 	{
 		this->callback = std::move(callback);
 	}
+
+public:
+	SeriesWork *begin() { return this->series_at(0); }
+	SeriesWork *end() { return this->series_at(this->size()); }
+
+	const SeriesWork *begin() const { return this->series_at(0); }
+	const SeriesWork *end() const { return this->series_at(this->size()); }
 
 protected:
 	virtual SubTask *done();
