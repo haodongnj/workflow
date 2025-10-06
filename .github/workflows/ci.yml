@@ -2,9 +2,9 @@ name: ci build
 
 on:
   push:
-    branches: [ master ]
+    branches: [ iterator ]
   pull_request:
-    branches: [ master ]
+    branches: [ iterator ]
 
 jobs:
 
